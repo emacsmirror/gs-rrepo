@@ -47,8 +47,8 @@ When true, a grid select of installed categories will
 be the first choice, followed by a grid select of installations within
 the chosen category.")
 
-(defvar gs-rrepo-action-list '((persp . gs-rrepo-perspective)
-                       (new . rrepo-add-new)
+;;(persp . rrepo-pt-perspective) will be added by rrepo-pt.
+(defvar gs-rrepo-action-list '((new . rrepo-add-new)
                        (ag . gs-rrepo-ag-this)
                        (dired . gs-rrepo-dired-this)
                        (eshell . gs-rrepo-eshell-this)
@@ -60,7 +60,6 @@ the chosen category.")
 
 (require 'grid-select)
 (require 'rrepo)
-(require 'rrepo-pt)
 
 (defun gs-rrepo ()
   "A grid select for the most common Rrepo actions."
