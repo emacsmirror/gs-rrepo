@@ -107,27 +107,6 @@ the chosen category.")
   (interactive)
   (rrepo-update-this-? "dev"))
 
-(defun gs-rrepo-perspective ()
-  "Give a grid select of Rrepo installs that do not have topics.
-When chosen, create a new perspective using a Quick topic.
-Uses the name and directory of the install so only a template
-choice is needed.
-
-When selecting by category all repos are given even if they do
-have topics."
-  (interactive)
-  (let* ((repos
-          (rrepo-pt-installed-rrepos-sans-topics))
-         (repo-names (rrepo-pt-repo-names repos))
-         (action-fn #'rrepo-pt-quick-topic))
-
-    (if gs-rrepo-select-by-category
-        (gs-rrepo-action-by-category action-fn)
-      (grid-select :items repo-names :action action-fn
-                   :current-face persp-topics-ts-current-face
-                   :grid-face persp-topics-ts-grid-face
-                   :empty-face persp-topics-ts-empty-face))))
-
 (defun gs-rrepo-action-by-category (final-action)
   "A grid select to choose a repo by category.
 Passes FINAL-ACTION on to the next grid-select."
