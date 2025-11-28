@@ -14,71 +14,50 @@ To use gs-rrepo put it into your load-path and require it.
 (require 'gs-rrepo)
 #+end_src
 
+** Overview
 
-** Rrepo integration.
+This is simply a =Grid-select= interface to common =Rrepo= actions. There is
+a Main menu grid which can be invoked with =gs-rrepo= which has all of the
+action choices.
 
-*** The Category Templates
+Any action can be chosen and a list of repositories or groups of
+repositories will be given to choose from. The Repositories are grouped
+by category depending upon the variable =gs-rrepo-select-by-category=.
 
-Repo configurations have categories that work well for choosing a
-persp-topics template to use.  There is a variable
-=rrepo-pt-category-templates= that provides a lookup for
-=persp-topic-templates= that can be modified as you wish. This lookup is
-used in both functions below to try to find a topic to use.  If not
-found both will prompt for a template to use.
-
-Both categories and template names are symbols so an entry in
-the category templates list is as simple as this.
-
-#+begin_src emacs-lisp
-(Elisp . elisp-dev)
-#+end_src
+Each of the action grid selects can also be called directly and there is
+a keymap which gives access to all of the functions available here. The
+keymap will be assigned to the prefix key binding set in
+=gs-rrepo-prefix-key=, which is =C-c C-r= by default.
 
 ** Interactive functions
 
-There are only two functions here, one for use in =Rrepo-installed-mode=
-and the other for use directly and/or from the
-=persp-topics-select-and-go= function via an =Action-list-item=.
+There is a keymap, =gs-rrepo-map= provided for all the functions.
+It will be given the prefix key defined in =gs-rrepo-prefix-key=. It will
+also be added to the =rrepo-map= with the key defined in
+=gs-rrepo-rrepo-prefix-key=.
 
-*** rrepo-pt-rrepo-persp-this
+The keymap is as follows.
 
-This function will search topics by their directory to find a match
-for it's current repo. If it finds one, rrepo will use that Topic.
+  - =r=
+    =gs-rrepo=   - A grid select of all actions. 
 
-If it doesn't find a matching topic It will search the
-=rrepo-pt-category-templates= for a match and if
-it finds one will use it. Otherwise =persp-topics-quick-topic= will
-prompt for one.
+  - =a=
+    =gs-rrepo-ag-this=  - Run Ag.
 
-The command =rrepo-pt-persp-this= is bound to "p" in the
-=rrepo-installed-mode-map=.
+  - =d=
+    =gs-rrepo-dired-this=   - Open Dired
 
-*** rrepo-pt-repo-select-and-go
+  - =e=
+    =gs-rrepo-eshell-this= - Open Eshell
 
-This function provides a grid select for any repos that do not have a
-perspective already or a topic defined for them. This makes it super
-easy to create a new perpective from a repo that doesn't need a topic or
-doesn't have one yet.
+  - =R=
+    =gs-rrepo-run-emacs= - Run an Emacs configuration
 
-The =rrepo-pt-repo-select-and-go= function is a good candidate for the
-=persp-topics-action-list= for direct acces from a keybinding.
+  - =u d=
+    =gs-rrepo-update-dev= - Run the Update command for the =dev= install.
 
-It provides a list of known installed repositories managed by Rrepo that
-do not have topics defined for them.
-
-When selected it will try to find a topic template by looking through
-the =rrepo-pt-category-templates=.  Whatever it finds will be
-passed to =persp-topics-quick-topic= along with a name and directory.
-
-If needed, =persp-topics-quick-topic= will prompt for a template.
-
-If you wish to add this function to the =persp-topics-action-list= the
-following code will take care of it.
-
-#+begin_src emacs-lisp
-(setq persp-topics-action-list
-      (append persp-topics-action-list
-              '(Repos! . rrepo-pt-repo-select-and-go)))
-#+END_SRC
+  - =u s=
+    =gs-rrepo-update-stable= - Run the Update command for the =stable= install
 
 
 ** Summary

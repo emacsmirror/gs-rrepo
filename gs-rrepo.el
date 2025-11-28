@@ -58,8 +58,31 @@ the chosen category.")
                        (rrepo . rrepo-installed-list))
   "The action list for the main gs-rrepo grid-select.")
 
+(defvar gs-rrepo-prefix-key "C-c C-r"
+  "Prefix key for a gs-rrepo keymap.")
+
+(defvar gs-rrepo-rrepo-prefix-key "g"
+  "Prefix key for the rrepo keymap.")
+
 (require 'grid-select)
 (require 'rrepo)
+
+(defvar-keymap gs-rrepo-map
+  :doc "A keymap of gs-rrepo actions."
+  :name "gs-rrepo"
+  "r" #'gs-rrepo
+  "a" #'gs-rrepo-ag-this
+  "d" #'gs-rrepo-dired-this
+  "e" #'gs-rrepo-eshell-this
+  "R" #'gs-rrepo-run-emacs
+  "u d" #'gs-rrepo-update-dev
+  "u s" #'gs-rrepo-update-stable)
+
+(when gs-rrepo-prefix-key
+  (global-set-key (kbd gs-rrepo-prefix-key) gs-rrepo-map))
+
+(when gs-rrepo-rrepo-prefix-key
+  (global-set-key (kbd gs-rrepo-rrepo-prefix-key) rrepo-map))
 
 (defun gs-rrepo ()
   "A grid select for the most common Rrepo actions."
