@@ -82,7 +82,7 @@ the chosen category.")
   (global-set-key (kbd gs-rrepo-prefix-key) gs-rrepo-map))
 
 (when gs-rrepo-rrepo-prefix-key
-  (global-set-key (kbd gs-rrepo-rrepo-prefix-key) rrepo-map))
+  (define-key rrepo-map (kbd gs-rrepo-rrepo-prefix-key) gs-rrepo-map))
 
 (defun gs-rrepo ()
   "A grid select for the most common Rrepo actions."
