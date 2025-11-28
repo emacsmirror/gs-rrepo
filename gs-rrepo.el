@@ -84,6 +84,21 @@ the chosen category.")
 (when gs-rrepo-rrepo-prefix-key
   (define-key rrepo-map (kbd gs-rrepo-rrepo-prefix-key) gs-rrepo-map))
 
+;;------------------------------------------------------------
+;; Add an action to the persp-topics action list.
+;;-----------------------------------------------------------
+
+(defun gs-rrepo-ensure-action (action)
+  "Given an ACTION, ensure that it has an entry in the `gs-rrepo-action-list'."
+  (setq gs-rrepo-action-list
+        (grid-select-ensure-action
+         gs-rrepo-action-list
+         action)))
+
+;;-----------------------------------------------------------
+;; Grid select functions
+;;-----------------------------------------------------------
+
 (defun gs-rrepo ()
   "A grid select for the most common Rrepo actions."
   (interactive)
@@ -132,26 +147,15 @@ the chosen category.")
 (defun gs-rrepo-action-by-category (final-action)
   "A grid select to choose a repo by category.
 Passes FINAL-ACTION on to the next grid-select."
-  (gs-rrepo-grid-select :items (gs-rrepo-categories-of-installations)
+  (gs-rrepo-grid-select :items (rrepo-categories-of-installations)
                 :action (apply-partially
                          'gs-rrepo-action-in-category final-action)))
 
 (defun gs-rrepo-action-in-category (action category)
   "A grid select of the installed repos in CATEGORY.
 The function given in ACTION is used for the grid-select action."
-  (gs-rrepo-grid-select :items (gs-rrepo-installations-in-category category)
+  (gs-rrepo-grid-select :items (rrepo-installations-in-category category)
                 :action action))
-
-(defun gs-rrepo-categories-of-installations ()
-  "Return a list of installed categories."
-  (delete-dups (mapcar 'caddr rrepo-installations)))
-
-(defun gs-rrepo-installations-in-category (category)
-  "Return a list of installed rrepo installation names in CATEGORY."
-  (mapcar 'car
-          (seq-filter (lambda (installation)
-                        (equal category (caddr installation)))
-                      rrepo-installations)))
 
 (cl-defun gs-rrepo-grid-select (&key items action action-list
                              history-key column-width
