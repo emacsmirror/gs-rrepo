@@ -3,7 +3,12 @@
 ;; Copyright (C) 2025  Erica Lina Qi (Zenie) <EricaLinaQi@posteo.com>
 
 ;; Author: Erica Lina Qi (Zenie) <EricaLinaQi@posteo.com> <ericalinaqi@posteo.com>
-
+;; Package-Requires: ((emacs "29.1") (grid-select "0.2") (rrepo "1.1"))
+;; Keywords: convenience
+;; URL: https://codeberg.org/ZeniesQis/gs-rrepo.git.el
+;; Version: 0.1
+;; SPDX-License-Identifier: GPL-2.0-or-later
+;; Separator: -
 
 ;; This program is free software; you can redistribute it and/or modify
 ;; it under the terms of the GNU General Public License as published by
@@ -91,9 +96,7 @@ the chosen category.")
 (defun gs-rrepo-ensure-action (action)
   "Given an ACTION, ensure that it has an entry in the `gs-rrepo-action-list'."
   (setq gs-rrepo-action-list
-        (grid-select-ensure-action
-         gs-rrepo-action-list
-         action)))
+        (grid-select-ensure-action gs-rrepo-action-list action)))
 
 ;;-----------------------------------------------------------
 ;; Grid select functions
