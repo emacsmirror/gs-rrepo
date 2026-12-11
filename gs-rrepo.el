@@ -6,7 +6,7 @@
 ;; Package-Requires: ((emacs "29.1") (grid-select "0.2") (rrepo "1.1"))
 ;; Keywords: convenience
 ;; URL: https://codeberg.org/ZeniesQis/gs-rrepo.git.el
-;; Version: 0.1
+;; Version: 0.2
 ;; SPDX-License-Identifier: GPL-2.0-or-later
 ;; Separator: -
 

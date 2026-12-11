@@ -1,0 +1,136 @@
+\input texinfo    @c -*- texinfo -*-
+@c %**start of header
+@setfilename README.info
+@settitle 
+@documentencoding UTF-8
+@documentlanguage en
+@c %**end of header
+
+@dircategory Misc
+@direntry
+* (README).             .
+@end direntry
+
+@finalout
+@titlepage
+@title 
+@author Erica Lina Qi
+@end titlepage
+
+@contents
+
+@ifnottex
+@node Top
+@top 
+@end ifnottex
+
+@menu
+* GS-Rrepo - Grid select for Rrepo::
+
+@detailmenu
+--- The Detailed Node Listing ---
+
+GS-Rrepo - Grid select for Rrepo
+
+* Introduction::
+* Overview::
+* Interactive functions::
+* Summary::
+
+@end detailmenu
+@end menu
+
+@node GS-Rrepo - Grid select for Rrepo
+@chapter GS-Rrepo - Grid select for Rrepo
+
+Select grids for accessing Rrepo commands and repositories.
+
+@menu
+* Introduction::
+* Overview::
+* Interactive functions::
+* Summary::
+@end menu
+
+@node Introduction
+@section Introduction
+
+This is just a few simple functions to make it easy to do common
+things with your installed repositories.
+
+To use gs-rrepo put it into your load-path and require it.
+
+@lisp
+(require 'gs-rrepo)
+@end lisp
+
+@node Overview
+@section Overview
+
+This is simply a @samp{Grid-select} interface to common @samp{Rrepo} actions. There is
+a Main menu grid which can be invoked with @samp{gs-rrepo} which has all of the
+action choices.
+
+Any action can be chosen and a list of repositories or groups of
+repositories will be given to choose from. The Repositories are grouped
+by category depending upon the variable @samp{gs-rrepo-select-by-category}.
+
+Each of the action grid selects can also be called directly and there is
+a keymap which gives access to all of the functions available here. The
+keymap will be assigned to the prefix key binding set in
+@samp{gs-rrepo-prefix-key}@comma{} which is @samp{C-c C-r} by default.
+
+@node Interactive functions
+@section Interactive functions
+
+There is a keymap@comma{} @samp{gs-rrepo-map} provided for all the functions.
+It will be given the prefix key defined in @samp{gs-rrepo-prefix-key}. It will
+also be added to the @samp{rrepo-map} with the key defined in
+@samp{gs-rrepo-rrepo-prefix-key}.
+
+The keymap is as follows.
+
+@itemize
+@item
+@samp{r}
+@samp{gs-rrepo}   - A grid select of all actions. 
+
+@item
+@samp{a}
+@samp{gs-rrepo-ag-this}  - Run Ag.
+
+@item
+@samp{d}
+@samp{gs-rrepo-dired-this}   - Open Dired
+
+@item
+@samp{e}
+@samp{gs-rrepo-eshell-this} - Open Eshell
+
+@item
+@samp{R}
+@samp{gs-rrepo-run-emacs} - Run an Emacs configuration
+
+@item
+@samp{u d}
+@samp{gs-rrepo-update-dev} - Run the Update command for the @samp{dev} install.
+
+@item
+@samp{u s}
+@samp{gs-rrepo-update-stable} - Run the Update command for the @samp{stable} install
+@end itemize
+
+@node Summary
+@section Summary
+
+These functions are very nice to have@comma{} It is very nice to create a
+perspective from a repo that you want to work on.  They didn't
+belong in persp-topics or in Rrepo@comma{} so they found a home here.
+
+If you use both Rrepo and Persp-topics I think you will find them
+very nice to have in your workflow.
+
+Enjoy.
+Zenie.
+
+@bye

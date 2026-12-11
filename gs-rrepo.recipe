@@ -1,0 +1,3 @@
+(gs-rrepo
+ :fetcher codeberg
+ :repo "ZeniesQis/gs-rrepo.git")
