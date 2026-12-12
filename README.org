@@ -1,4 +1,3 @@
-
 * GS-Rrepo - Grid select for Rrepo
 
 Select grids for accessing Rrepo commands and repositories.
@@ -29,6 +28,15 @@ a keymap which gives access to all of the functions available here. The
 keymap will be assigned to the prefix key binding set in
 =gs-rrepo-prefix-key=, which is =C-c C-r= by default.
 
+** Installation.
+
+GS-Rrepo is available on my =Zelpa= package archive.
+Follow the directions here at [[https://zeniesqis.codeberg.page/zelpa/][ZeniesQis.codeberg.page/zelpa]]
+to add it to your =package-archives-alist=.
+
+Then install as normal using =package-install=, =list-packages= or =use-package=.
+
+
 ** Interactive functions
 
 There is a keymap, =gs-rrepo-map= provided for all the functions.
@@ -39,7 +47,7 @@ also be added to the =rrepo-map= with the key defined in
 The keymap is as follows.
 
   - =r=
-    =gs-rrepo=   - A grid select of all actions. 
+    =gs-rrepo=   - A grid select of all actions.
 
   - =a=
     =gs-rrepo-ag-this=  - Run Ag.

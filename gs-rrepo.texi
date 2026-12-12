@@ -14,7 +14,7 @@
 @finalout
 @titlepage
 @title 
-@author Erica Lina Qi
+@author Erica Lina Qi (Zenie) <EricaLinaQi@@posteo.com>
 @end titlepage
 
 @contents
@@ -34,6 +34,7 @@ GS-Rrepo - Grid select for Rrepo
 
 * Introduction::
 * Overview::
+* Installation.: Installation. 
 * Interactive functions::
 * Summary::
 
@@ -48,6 +49,7 @@ Select grids for accessing Rrepo commands and repositories.
 @menu
 * Introduction::
 * Overview::
+* Installation.: Installation. 
 * Interactive functions::
 * Summary::
 @end menu
@@ -79,6 +81,15 @@ Each of the action grid selects can also be called directly and there is
 a keymap which gives access to all of the functions available here. The
 keymap will be assigned to the prefix key binding set in
 @samp{gs-rrepo-prefix-key}@comma{} which is @samp{C-c C-r} by default.
+
+@node Installation
+@section Installation.
+
+GS-Rrepo is available on my @samp{Zelpa} package archive.
+Follow the directions here at @uref{https://zeniesqis.codeberg.page/zelpa/, ZeniesQis.codeberg.page/zelpa}
+to add it to your @samp{package-archives-alist}.
+
+Then install as normal using @samp{package-install}@comma{} @samp{list-packages} or @samp{use-package}.
 
 @node Interactive functions
 @section Interactive functions
